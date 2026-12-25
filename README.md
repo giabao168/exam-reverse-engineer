@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/bia.svg" width="100%" alt="Dịch ngược đề kiểm tra, dành cho mọi môn học có ma trận. Bút đỏ khoanh một câu trong đề ôn rồi lần ngược về đúng ô trên tờ ma trận.">
+  <img src="docs/bia.svg" width="100%" alt="Exam Reverse Engineer: dịch ngược đề kiểm tra, dành cho mọi môn học có ma trận. Bút đỏ khoanh một câu trong đề ôn rồi lần ngược về đúng ô trên tờ ma trận.">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <h1 align="center">Đọc một đề ôn, thấy cả cách nó được làm ra</h1>
 
-Đằng sau mỗi đề ôn là một chuỗi lựa chọn: ô ma trận nào, dạng nào, câu lấy từ đâu, con số nào đã đổi. `de-on-bam-ma-tran` lần ngược toàn bộ chuỗi lựa chọn ấy. Đưa vào đề ôn của thầy cô cùng ma trận của trường, skill bóc tách từng câu với sự tỉ mỉ của một nhà khảo chứng văn bản.
+Đằng sau mỗi đề ôn là một chuỗi lựa chọn: ô ma trận nào, dạng nào, câu lấy từ đâu, con số nào đã đổi. `exam-reverse-engineer` lần ngược toàn bộ chuỗi lựa chọn ấy. Đưa vào đề ôn của thầy cô cùng ma trận của trường, skill bóc tách từng câu với sự tỉ mỉ của một nhà khảo chứng văn bản.
 
 Từ kết quả đó, skill dựng lại hai đề luyện cùng cấu trúc và cùng dạng, bằng chính những câu hỏi đã truy ra. Quy trình áp dụng cho mọi môn có ma trận, từ Toán, Vật lí, Hoá học đến Lịch sử, Ngữ văn và Tiếng Anh.
 
@@ -19,7 +19,7 @@ Từ kết quả đó, skill dựng lại hai đề luyện cùng cấu trúc v�
 Gửi câu này cho agent của bạn:
 
 ```
-Cài skill này giúp tôi: https://github.com/giabao168/de-on-bam-ma-tran
+Cài skill này giúp tôi: https://github.com/giabao168/exam-reverse-engineer
 ```
 
 Agent đọc [phần hướng dẫn cài](#hướng-dẫn-cài-cho-agent) và tự hoàn tất phần còn lại.
@@ -33,10 +33,6 @@ Kết quả là một bảng đối chiếu cẩn trọng như phần chú thíc
 ## Đọc ra quy luật chọn dạng
 
 Mỗi câu được đặt về đúng ô ma trận và gọi đúng tên dạng. Skill đếm tần suất từng dạng trong đề thầy cô phát và các bộ đề cùng kì thi, từ đó chỉ ra dạng nào thường được chọn cho ô nào. Một dạng dù phổ biến đến đâu, hễ nằm ngoài ma trận hoặc lệch mức độ là bị loại.
-
-<p align="center">
-  <img src="docs/cach-chon.svg" width="820" alt="Ví dụ ô Nhiệt dung riêng, thông hiểu: dạng có trong 9 đề vào Đề 01, dạng có trong 6 đề vào Đề 02, dạng có trong 7 đề nhưng ngoài ma trận bị loại. Số liệu minh hoạ.">
-</p>
 
 Khi chưa có đề của giáo viên, skill thu thập 10–20 đề cùng kì thi để làm căn cứ. Việc quét chỉ bắt đầu sau khi bạn đồng ý, và tuân theo `robots.txt` của từng trang.
 
@@ -66,8 +62,8 @@ Người dùng gửi link repo này và nhờ cài thì làm lần lượt các 
 
 ### 1. Chọn thư mục cài
 
-- Claude Code: `$HOME/.claude/skills/de-on-bam-ma-tran`
-- Agent khác: thư mục skill của agent đó, thư mục con vẫn tên `de-on-bam-ma-tran`. Agent không có cơ chế skill thì clone về chỗ người dùng chọn, rồi đọc `SKILL.md` mỗi khi dịch ngược đề.
+- Claude Code: `$HOME/.claude/skills/exam-reverse-engineer`
+- Agent khác: thư mục skill của agent đó, thư mục con vẫn tên `exam-reverse-engineer`. Agent không có cơ chế skill thì clone về chỗ người dùng chọn, rồi đọc `SKILL.md` mỗi khi dịch ngược đề.
 
 Nếu thư mục đích đã tồn tại thì **không ghi đè**. Là bản clone của repo này thì cập nhật bằng `git -C <thư mục> pull --ff-only`; không phải thì hỏi người dùng.
 
@@ -76,7 +72,7 @@ Nếu thư mục đích đã tồn tại thì **không ghi đè**. Là bản clo
 Lệnh chạy được trên cả PowerShell lẫn bash:
 
 ```
-git clone https://github.com/giabao168/de-on-bam-ma-tran.git "$HOME/.claude/skills/de-on-bam-ma-tran"
+git clone https://github.com/giabao168/exam-reverse-engineer.git "$HOME/.claude/skills/exam-reverse-engineer"
 ```
 
 ### 3. Cài thư viện

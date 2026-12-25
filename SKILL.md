@@ -1,5 +1,5 @@
 ---
-name: de-on-bam-ma-tran
+name: exam-reverse-engineer
 description: Dịch ngược đề ôn / đề kiểm tra của giáo viên (giữa kì, cuối kì, MỌI MÔN miễn có ma trận) - truy câu gốc trên mạng hay trong bank, xác định dạng và ô ma trận của từng câu, đếm dạng hay ra, rồi dựng lại đề luyện cùng dạng từ chính các câu đã truy ra. Dùng khi người dùng đưa ma trận đặc tả, đề ôn thầy phát (ảnh/PDF/Word/video) hoặc bank đề sưu tầm và muốn dịch ngược đề, tìm nguồn câu hỏi, quét đề trên web để kiểm dạng, có đề luyện giống đề thật, hoặc xuất PDF đề + đáp án để in.
 ---
 

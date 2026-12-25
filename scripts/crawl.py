@@ -11,7 +11,7 @@ import sys, os, re, html, time, hashlib, urllib.request, urllib.error
 from urllib.parse import urljoin, urlsplit, quote, unquote
 from urllib.robotparser import RobotFileParser
 
-UA = "Mozilla/5.0 (compatible; de-on-bam-ma-tran)"
+UA = "Mozilla/5.0 (compatible; exam-reverse-engineer)"
 NGHI = 2.0
 TOI_DA = 40 * 1024 * 1024
 robots = {}
