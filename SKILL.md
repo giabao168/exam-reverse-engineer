@@ -1,9 +1,11 @@
 ---
 name: de-on-bam-ma-tran
-description: Soạn đề ôn kiểm tra (giữa kì / cuối kì, MỌI MÔN miễn có ma trận) bám sát ma trận đặc tả của trường và "nhân bản" đúng các dạng thầy cô hay lấy từ mạng/bank rồi đổi số. Dùng khi người dùng đưa ma trận đặc tả, đề ôn thầy phát (ảnh/PDF/Word), bank đề sưu tầm và muốn đề luyện giống đề thật, quét đề trên web để kiểm dạng, truy nguồn câu hỏi trong đề của giáo viên, hoặc xuất PDF đề + đáp án để in.
+description: Dịch ngược đề ôn / đề kiểm tra của giáo viên (giữa kì, cuối kì, MỌI MÔN miễn có ma trận) - truy câu gốc trên mạng hay trong bank, xác định dạng và ô ma trận của từng câu, đếm dạng hay ra, rồi dựng lại đề luyện cùng dạng từ chính các câu đã truy ra. Dùng khi người dùng đưa ma trận đặc tả, đề ôn thầy phát (ảnh/PDF/Word/video) hoặc bank đề sưu tầm và muốn dịch ngược đề, tìm nguồn câu hỏi, quét đề trên web để kiểm dạng, có đề luyện giống đề thật, hoặc xuất PDF đề + đáp án để in.
 ---
 
-# Soạn đề ôn bám ma trận ("mớm đề")
+# Dịch ngược đề theo ma trận
+
+Việc chính là **dịch ngược**, không phải sáng tác đề mới: đề của thầy → câu gốc + dạng + ô ma trận → dựng lại đề luyện từ chính các câu đã truy ra. Có đề của giáo viên thì luôn báo bảng truy nguồn (mục 3, 3b) trước khi dựng đề.
 
 Giả thuyết làm việc: thầy cô ra đề bằng cách lấy câu từ đề cương/đề ôn trên mạng, bank (tailieuchuan, vietjack, loigiaihay, chuvanbien, Google Docs chia sẻ…) rồi đổi số. Vì vậy đề luyện tốt nhất = **đúng vị trí ma trận + đúng dạng nguồn + số khác**.
 

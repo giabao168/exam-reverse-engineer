@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/bia.svg" width="100%" alt="Đề ôn bám ma trận, dành cho mọi môn học có ma trận. Bút đỏ khoanh một ô trên tờ ma trận rồi nối sang câu hỏi tương ứng trong đề.">
+  <img src="docs/bia.svg" width="100%" alt="Dịch ngược đề kiểm tra, dành cho mọi môn học có ma trận. Bút đỏ khoanh một câu trong đề ôn rồi lần ngược về đúng ô trên tờ ma trận.">
 </p>
 
 <p align="center">
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/Python-3.12+-1d3f36?style=flat-square" alt="Python 3.12 trở lên">
 </p>
 
-<h1 align="center">Chuẩn mực mới cho việc soạn đề ôn</h1>
+<h1 align="center">Đọc một đề ôn, thấy cả cách nó được làm ra</h1>
 
-Một đề ôn xuất sắc đòi hỏi tay nghề của người ra đề lâu năm: thuộc ma trận, nhớ dạng, biết câu hỏi từ đâu mà ra và đủ kiên nhẫn để tính lại từng đáp số. `de-on-bam-ma-tran` gói trọn tay nghề ấy vào một skill, rồi giữ nguyên độ khắt khe từ câu đầu tiên đến câu cuối cùng.
+Đằng sau mỗi đề ôn là một chuỗi lựa chọn: ô ma trận nào, dạng nào, câu lấy từ đâu, con số nào đã đổi. `de-on-bam-ma-tran` lần ngược toàn bộ chuỗi lựa chọn ấy. Đưa vào đề ôn của thầy cô cùng ma trận của trường, skill bóc tách từng câu với sự tỉ mỉ của một nhà khảo chứng văn bản.
 
-Skill dùng được cho mọi môn có ma trận, từ Toán, Vật lí, Hoá học đến Lịch sử, Ngữ văn và Tiếng Anh. Mỗi câu trong đề đều phải chứng minh được lí do có mặt: thuộc ô nào, ở mức độ nào, dạng đó đã xuất hiện trong bao nhiêu đề.
+Từ kết quả đó, skill dựng lại hai đề luyện cùng cấu trúc và cùng dạng, bằng chính những câu hỏi đã truy ra. Quy trình áp dụng cho mọi môn có ma trận, từ Toán, Vật lí, Hoá học đến Lịch sử, Ngữ văn và Tiếng Anh.
 
 ## Cài đặt
 
@@ -24,37 +24,41 @@ Cài skill này giúp tôi: https://github.com/giabao168/de-on-bam-ma-tran
 
 Agent đọc [phần hướng dẫn cài](#hướng-dẫn-cài-cho-agent) và tự hoàn tất phần còn lại.
 
-## Chọn câu bằng số liệu
+## Truy đến tận câu gốc
 
-Cảm tính không có chỗ trong quy trình này. Với mỗi ô ma trận, skill đếm tần suất từng dạng trong đề thầy cô phát và các bộ đề cùng kì thi, lấy dạng đứng đầu cho Đề 01 và dạng kế tiếp cho Đề 02. Một dạng dù phổ biến đến đâu, hễ nằm ngoài ma trận hoặc lệch mức độ là bị loại.
+Skill rút từ mỗi câu những cụm chữ đặc trưng, dò trong kho đề trên máy rồi mở rộng ra các trang đề phổ biến. Khi nhiều câu cùng dẫn về một nơi, skill lần theo cả bộ đề đó để xác định đề nguồn.
+
+Kết quả là một bảng đối chiếu cẩn trọng như phần chú thích của một công trình nghiên cứu, ghi đường dẫn, phần giữ nguyên, phần đổi số và mức độ chắc chắn của từng câu. Câu nào không tìm ra nguồn, bảng ghi đúng như vậy.
+
+## Đọc ra quy luật chọn dạng
+
+Mỗi câu được đặt về đúng ô ma trận và gọi đúng tên dạng. Skill đếm tần suất từng dạng trong đề thầy cô phát và các bộ đề cùng kì thi, từ đó chỉ ra dạng nào thường được chọn cho ô nào. Một dạng dù phổ biến đến đâu, hễ nằm ngoài ma trận hoặc lệch mức độ là bị loại.
 
 <p align="center">
   <img src="docs/cach-chon.svg" width="820" alt="Ví dụ ô Nhiệt dung riêng, thông hiểu: dạng có trong 9 đề vào Đề 01, dạng có trong 6 đề vào Đề 02, dạng có trong 7 đề nhưng ngoài ma trận bị loại. Số liệu minh hoạ.">
 </p>
 
-## Truy đến tận câu gốc
+Khi chưa có đề của giáo viên, skill thu thập 10–20 đề cùng kì thi để làm căn cứ. Việc quét chỉ bắt đầu sau khi bạn đồng ý, và tuân theo `robots.txt` của từng trang.
 
-Từ một đề ôn của giáo viên, skill tách mỗi câu thành những cụm chữ đặc trưng, dò trong kho đề trên máy rồi mở rộng ra các trang đề phổ biến. Kết quả là một bảng đối chiếu cẩn trọng như phần chú thích của một công trình nghiên cứu, ghi đường dẫn, phần giữ nguyên, phần đổi số và mức độ chắc chắn của từng câu. Câu nào không tìm ra nguồn, bảng ghi đúng như vậy.
+## Dựng lại đề từ những gì đã truy ra
 
-Khi chưa có đề của giáo viên, skill thu thập 10–20 đề cùng kì thi để xác định những dạng hay gặp nhất. Việc quét chỉ bắt đầu sau khi bạn đồng ý, và tuân theo `robots.txt` của từng trang.
+Đề 01 lấy dạng đứng đầu ở mỗi ô, Đề 02 lấy dạng kế tiếp. Câu trong đề của thầy cô được giữ nguyên chữ và số; câu từ nguồn khác được đổi số hoặc ngữ cảnh. Skill không tự nghĩ ra dạng mới. Chỉ khi không nguồn nào có câu phù hợp với một ô, skill mới viết câu thay thế và báo rõ câu đó.
 
 ## Kiểm đáp án đến từng con số
 
 Đáp số của môn tính toán được tính lại bằng mã, từng câu một. Đáp án của môn lí thuyết được đối chiếu với sách giáo khoa hoặc nguồn gốc. Đề trên mạng cũng chịu cùng một tiêu chuẩn: skill chỉ ra lỗi của đề nguồn và không chép lỗi đó vào đề của bạn.
 
-## Bản in chỉn chu đến từng trang
-
-Đề và đáp án là hai tệp PDF khổ A4 riêng biệt. Trước khi bàn giao, skill soi từng trang để câu hỏi không bị cắt đôi, tiêu đề không nằm trơ trọi cuối trang và giấy không bị bỏ phí. Phần việc còn lại của bạn là in ra và làm bài.
+Đề và đáp án được xuất thành hai tệp PDF khổ A4 riêng biệt. Skill soi từng trang trước khi bàn giao để câu hỏi không bị cắt đôi và tiêu đề không nằm trơ trọi cuối trang.
 
 ## Đầu vào và kết quả
 
 | Bạn cung cấp | Bạn nhận được |
 |---|---|
-| **Ma trận** của trường (bắt buộc) | `De-on-tap-<Môn>.pdf`: Đề 01 và Đề 02 |
-| **Đề ôn** thầy cô phát: ảnh, PDF, Word hoặc video | `Dap-an-<Môn>.pdf`: đáp án kèm giải thích |
-| **Bộ đề sưu tầm**, nếu có | Bảng đối chiếu trong chat: ô ma trận, dạng đã chọn, số đề có dạng đó |
+| **Ma trận** của trường (bắt buộc) | Bảng truy nguồn từng câu và bảng dạng theo ô ma trận, ngay trong chat |
+| **Đề ôn** thầy cô phát: ảnh, PDF, Word hoặc video | `De-on-tap-<Môn>.pdf`: Đề 01 và Đề 02 |
+| **Bộ đề sưu tầm**, nếu có | `Dap-an-<Môn>.pdf`: đáp án kèm giải thích |
 
-Sau đó nói với agent: *"Soạn đề ôn bám ma trận này."* Quy trình đầy đủ nằm trong [SKILL.md](SKILL.md).
+Sau đó nói với agent: *"Dịch ngược đề này theo ma trận."* Quy trình đầy đủ nằm trong [SKILL.md](SKILL.md).
 
 ## Hướng dẫn cài cho agent
 
@@ -63,7 +67,7 @@ Người dùng gửi link repo này và nhờ cài thì làm lần lượt các 
 ### 1. Chọn thư mục cài
 
 - Claude Code: `$HOME/.claude/skills/de-on-bam-ma-tran`
-- Agent khác: thư mục skill của agent đó, thư mục con vẫn tên `de-on-bam-ma-tran`. Agent không có cơ chế skill thì clone về chỗ người dùng chọn, rồi đọc `SKILL.md` mỗi khi soạn đề.
+- Agent khác: thư mục skill của agent đó, thư mục con vẫn tên `de-on-bam-ma-tran`. Agent không có cơ chế skill thì clone về chỗ người dùng chọn, rồi đọc `SKILL.md` mỗi khi dịch ngược đề.
 
 Nếu thư mục đích đã tồn tại thì **không ghi đè**. Là bản clone của repo này thì cập nhật bằng `git -C <thư mục> pull --ff-only`; không phải thì hỏi người dùng.
 
@@ -106,9 +110,9 @@ Lệnh thứ hai in ra độ đầy của từng trang là được. Xong thì x
 
 - Skill nằm ở đâu, bước kiểm tra có đạt không.
 - Nếu chưa thấy skill thì mở phiên mới.
-- Cách bắt đầu: đưa ma trận và đề ôn, rồi nói "soạn đề ôn bám ma trận này".
+- Cách bắt đầu: đưa ma trận và đề ôn, rồi nói "dịch ngược đề này theo ma trận".
 
-Chỉ cài, chưa soạn đề hay tải bộ đề nào khi người dùng chưa nhờ.
+Chỉ cài, chưa dịch ngược đề hay tải bộ đề nào khi người dùng chưa nhờ.
 
 ## Lưu ý
 
