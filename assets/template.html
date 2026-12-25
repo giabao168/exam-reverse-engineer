@@ -2,12 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đề ôn – MÔN – KÌ</title>
-<!-- Mẫu đề in A4. Nhân bản khối ĐỀ cho mỗi đề; thêm trang đáp án sau. In: bash scripts/print_pdf.sh -->
+<title>Đề ôn tập – MÔN</title>
+<!-- Mẫu ĐỀ (A4) → De-on-tap-<Môn>.pdf. Chép khối ĐỀ cho Đề 02, đặt <div class="page-break"></div> ở giữa.
+     Đáp án nằm ở file riêng: dapan-template.html. In: bash scripts/print_pdf.sh -->
 <style>
   @page { size: A4; margin: 14mm 15mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Times New Roman", Times, serif; font-size: 12.5pt; line-height: 1.38; color: #111; margin: 0; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12.5pt; line-height: 1.38; color: #111; margin: 0; padding: 0 1px; }
   .page-break { break-before: page; }
   .avoid { break-inside: avoid; }
   .head { display: grid; grid-template-columns: 1fr 1.25fr; border: 1.2px solid #111; margin-bottom: 8px; }
@@ -16,7 +17,7 @@
   .head .big { font-weight: bold; font-size: 13.5pt; }
   .head .code { display: inline-block; border: 1.2px solid #111; padding: 1px 10px; font-weight: bold; margin-top: 4px; }
   .who { margin: 4px 0 8px; }
-  .part { font-weight: bold; margin: 10px 0 4px; }
+  .part { font-weight: bold; margin: 10px 0 4px; break-after: avoid; }
   .part span { font-weight: normal; font-style: italic; }
   .q { margin: 3px 0 4px; break-inside: avoid; }
   /* Lựa chọn: o4 khi phương án rất ngắn, o2 khi vừa, o1 khi dài */
@@ -49,18 +50,9 @@
 </head>
 <body>
 
-<!-- TRANG 1: bản đồ ma trận → dạng hay ra + kiến thức cốt lõi -->
-<h2 class="sec">ĐỀ ÔN … – MÔN …</h2>
-<table class="map">
-  <tr><th style="width:15%">Vị trí</th><th style="width:33%">Ma trận hỏi gì</th><th>Dạng thầy hay “bê”</th></tr>
-  <tr><td>I. Câu 1–2</td><td>NB: …</td><td>…</td></tr>
-</table>
-<div class="boxes"><div class="card"><b>Kiến thức/công thức phải thuộc</b><ul><li>…</li></ul></div><div class="card"><b>Bẫy hay gặp</b><ul><li>…</li></ul></div></div>
-
 <!-- MỘT ĐỀ -->
-<div class="page-break"></div>
 <div class="head">
-  <div>ĐỀ ÔN TẬP<br><b>KIỂM TRA … HỌC KÌ …</b><br><span class="code">ĐỀ A</span></div>
+  <div>ĐỀ ÔN TẬP<br><b>KIỂM TRA … HỌC KÌ …</b><br><span class="code">ĐỀ 01</span></div>
   <div><span class="big">MÔN: …</span><br>Phạm vi: …<br><i>Thời gian làm bài: … phút</i></div>
 </div>
 <div class="who">Họ và tên: ......................................................................... Lớp: ............</div>
@@ -74,6 +66,9 @@
   <table class="ds">
     <tr><th class="i">Ý</th><th>Nhận định</th><th class="box">Đ</th><th class="box">S</th></tr>
     <tr><td class="i">a)</td><td>…</td><td class="box"></td><td class="box"></td></tr>
+    <tr><td class="i">b)</td><td>…</td><td class="box"></td><td class="box"></td></tr>
+    <tr><td class="i">c)</td><td>…</td><td class="box"></td><td class="box"></td></tr>
+    <tr><td class="i">d)</td><td>…</td><td class="box"></td><td class="box"></td></tr>
   </table></div>
 
 <div class="part">PHẦN III. Trả lời ngắn (… điểm).</div>
@@ -82,12 +77,6 @@
 <div class="part">PHẦN IV. Tự luận (… điểm).</div>
 <div class="q"><b>Câu 1 (… điểm).</b> …<br>a) … (… điểm)<br>b) … (… điểm)</div>
 <div class="end">— HẾT —</div>
-
-<!-- ĐÁP ÁN -->
-<div class="page-break"></div>
-<h2 class="sec">ĐÁP ÁN VÀ LỜI GIẢI – ĐỀ A</h2>
-<table class="key"><tr><th>Câu</th><th>1</th></tr><tr><th>Đáp án</th><td>…</td></tr></table>
-<div class="sol"><h3 class="sub">Phần I – lí do ngắn</h3><p>…</p></div>
 
 </body>
 </html>

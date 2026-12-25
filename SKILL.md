@@ -173,7 +173,7 @@ Bank lớn (> 50 KB chữ) → giao subagent đọc và trả: dạng ★ (lặp
     - Chân trang bằng `@page @bottom-left/@bottom-right`: tên bài (xám) + "n / N" (màu nhấn). Vì `pagefill.py` đếm cả chân trang (trang nào cũng báo 98%), đo độ đầy thật bằng `scripts/fill_nofooter.py out.pdf`.
   - Cắt cho gọn nhưng không được bỏ sót chi tiết hay bị hỏi (tên người, địa danh, số liệu, khẩu hiệu). Viết lại xong thì đối chiếu với bản cũ xem có rơi chi tiết nào không.
 
-- Dựng HTML từ `assets/template.html` (A4, Times New Roman, khung đầu đề, lựa chọn 4/2/1 cột, bảng Đ/S có ô trống, bảng số liệu, hình SVG vẽ tay).
+- Dựng **hai file HTML riêng**, in ra hai PDF riêng, không gộp: đề từ `assets/template.html` (A4, Times New Roman, khung đầu đề, lựa chọn 4/2/1 cột, bảng Đ/S có ô trống, bảng số liệu, hình SVG vẽ tay); đáp án từ `assets/dapan-template.html` (cùng font, khung đầu trang và kiểu bảng với đề; bảng đáp án nhanh, bảng giải thích, tự luận có thang điểm).
 - In: `bash scripts/print_pdf.sh file.html out.pdf` (Edge/Chrome headless, không header/footer).
 - Soi: `python -I -X utf8 scripts/pagefill.py out.pdf _work/sheet.png 6` (độ đầy từng trang + ảnh tổng quan) rồi `scripts/render.py out.pdf _work/png 80` và **Read từng trang PNG**: nhãn đồ thị đè nhau, lựa chọn xuống dòng xấu, trang thừa (chỉ còn "— HẾT —"), tiêu đề "PHẦN …" mồ côi cuối trang, bảng vỡ → sửa, in lại.
 - Chống tràn trang: `.part { break-after: avoid }`, `.q { break-inside: avoid }`; thiếu vài dòng thì thu lề @page (11 → 9 mm) hoặc đổi một câu có phương án ngắn từ 1 cột sang 2 cột. Đừng dùng `break-before: avoid` trên "HẾT" (kéo cả câu trước sang trang mới).

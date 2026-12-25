@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đáp án – MÔN</title>
+<!-- Mẫu ĐÁP ÁN (A4) → Dap-an-<Môn>.pdf, cùng kiểu với template.html (đề). Chép khối ĐÁP ÁN cho Đề 02, đặt
+     <div class="page-break"></div> ở giữa. Số cột bảng nhanh = số câu của đề. In: bash scripts/print_pdf.sh -->
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.34; color: #111; margin: 0; padding: 0 1px; }
+  .page-break { break-before: page; }
+  .head { display: grid; grid-template-columns: 1fr 1.25fr; border: 1.2px solid #111; margin-bottom: 8px; }
+  .head > div { padding: 6px 10px; text-align: center; }
+  .head > div:first-child { border-right: 1.2px solid #111; }
+  .head .big { font-weight: bold; font-size: 13.5pt; }
+  .head .code { display: inline-block; border: 1.2px solid #111; padding: 1px 10px; font-weight: bold; margin-top: 4px; }
+  .part { font-weight: bold; font-size: 12.5pt; margin: 11px 0 4px; break-after: avoid; }
+  .part span { font-weight: normal; font-style: italic; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 6px; }
+  td, th { border: 1px solid #333; padding: 3px 6px; vertical-align: top; }
+  th { background: #eee; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  /* Bảng đáp án nhanh */
+  .key { table-layout: fixed; break-inside: avoid; }
+  .key td, .key th { text-align: center; padding: 3px 2px; }
+  .key th:first-child { width: 62px; }
+  .key td { font-weight: bold; }
+  /* Bảng giải thích: cột câu, cột đáp án, cột điểm hẹp; cột lời giải rộng */
+  .sol { font-size: 11.6pt; }
+  .sol .c { width: 46px; text-align: center; font-weight: bold; }
+  .sol .d { width: 78px; text-align: center; font-weight: bold; }
+  .sol .p { width: 52px; text-align: center; }
+  .sol p { margin: 0 0 2px; }
+  .sol .sum td { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- ĐÁP ÁN MỘT ĐỀ -->
+<div class="head">
+  <div>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM<br><b>KIỂM TRA … HỌC KÌ …</b><br><span class="code">ĐỀ 01</span></div>
+  <div><span class="big">MÔN: …</span><br>Phạm vi: …<br><i>Tổng điểm: 10</i></div>
+</div>
+
+<div class="part">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn <span>(mỗi câu … điểm)</span></div>
+<table class="key">
+  <tr><th>Câu</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+  <tr><th>Đáp án</th><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+</table>
+<!-- Câu tính: công thức → thay số = kết quả. Câu lí thuyết dễ nhầm: một câu vì sao. -->
+<table class="sol">
+  <thead><tr><th class="c">Câu</th><th class="d">Đáp án</th><th>Giải thích</th></tr></thead>
+  <tr><td class="c">1</td><td class="d">…</td><td>…</td></tr>
+</table>
+
+<div class="part">PHẦN II. Trắc nghiệm đúng/sai <span>(mỗi ý … điểm)</span></div>
+<table class="sol">
+  <thead><tr><th class="c">Ý</th><th class="d">Đáp án</th><th>Giải thích</th></tr></thead>
+  <tr><td class="c">1a</td><td class="d">…</td><td>…</td></tr>
+  <tr><td class="c">1b</td><td class="d">…</td><td>…</td></tr>
+  <tr><td class="c">1c</td><td class="d">…</td><td>…</td></tr>
+  <tr><td class="c">1d</td><td class="d">…</td><td>…</td></tr>
+</table>
+
+<div class="part">PHẦN III. Trả lời ngắn <span>(mỗi câu … điểm)</span></div>
+<table class="sol">
+  <thead><tr><th class="c">Câu</th><th class="d">Đáp số</th><th>Lời giải</th></tr></thead>
+  <tr><td class="c">1</td><td class="d">…</td><td>…</td></tr>
+</table>
+
+<div class="part">PHẦN IV. Tự luận <span>(… điểm)</span></div>
+<table class="sol">
+  <thead><tr><th class="c">Ý</th><th>Lời giải</th><th class="p">Điểm</th></tr></thead>
+  <tr><td class="c">1a</td><td><p>…</p></td><td class="p">…</td></tr>
+  <tr><td class="c">1b</td><td><p>…</p></td><td class="p">…</td></tr>
+  <tr class="sum"><td colspan="2">Tổng câu 1</td><td class="p">…</td></tr>
+</table>
+
+</body>
+</html>
