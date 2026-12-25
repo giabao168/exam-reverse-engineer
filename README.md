@@ -12,7 +12,7 @@
 
 Đằng sau mỗi đề ôn là một chuỗi lựa chọn: ô ma trận nào, dạng nào, câu lấy từ đâu, con số nào đã đổi. `exam-reverse-engineer` lần ngược toàn bộ chuỗi lựa chọn ấy. Đưa vào đề ôn của thầy cô cùng ma trận của trường, skill bóc tách từng câu với sự tỉ mỉ của một nhà khảo chứng văn bản.
 
-Từ kết quả đó, skill dựng lại hai đề luyện cùng cấu trúc và cùng dạng, bằng chính những câu hỏi đã truy ra. Quy trình áp dụng cho mọi môn có ma trận, từ Toán, Vật lí, Hoá học đến Lịch sử, Ngữ văn và Tiếng Anh.
+Từ kết quả đó, skill dựng lại hai đề luyện cùng cấu trúc và cùng dạng, bằng chính những câu hỏi đã truy ra, kèm đáp án và một tập lí thuyết viết theo đúng những gì đề hay hỏi. Quy trình áp dụng cho mọi môn có ma trận, từ Toán, Vật lí, Hoá học đến Lịch sử, Ngữ văn và Tiếng Anh.
 
 ## Cài đặt
 
@@ -40,11 +40,15 @@ Khi chưa có đề của giáo viên, skill thu thập 10–20 đề cùng kì 
 
 Đề 01 lấy dạng đứng đầu ở mỗi ô, Đề 02 lấy dạng kế tiếp. Câu trong đề của thầy cô được giữ nguyên chữ và số; câu từ nguồn khác được đổi số hoặc ngữ cảnh. Skill không tự nghĩ ra dạng mới. Chỉ khi không nguồn nào có câu phù hợp với một ô, skill mới viết câu thay thế và báo rõ câu đó.
 
+## Lí thuyết viết từ chính câu hỏi
+
+Trước khi viết lí thuyết, skill rà câu trắc nghiệm và đúng/sai của từng bài để biết ý nào thường bị hỏi, phương án nhiễu nào hay xuất hiện. Những chi tiết ấy được đặt thẳng vào bài học, bên cạnh công thức, ví dụ có lời giải và các lỗi hay mắc. Người học nhận được phần kiến thức cô đọng, giới hạn đúng trong ma trận và sát với cách đề đặt câu hỏi.
+
 ## Kiểm đáp án đến từng con số
 
 Đáp số của môn tính toán được tính lại bằng mã, từng câu một. Đáp án của môn lí thuyết được đối chiếu với sách giáo khoa hoặc nguồn gốc. Đề trên mạng cũng chịu cùng một tiêu chuẩn: skill chỉ ra lỗi của đề nguồn và không chép lỗi đó vào đề của bạn.
 
-Đề và đáp án được xuất thành hai tệp PDF khổ A4 riêng biệt. Skill soi từng trang trước khi bàn giao để câu hỏi không bị cắt đôi và tiêu đề không nằm trơ trọi cuối trang.
+Đề, đáp án và lí thuyết được xuất thành ba tệp PDF khổ A4 riêng biệt. Skill soi từng trang trước khi bàn giao để câu hỏi không bị cắt đôi và tiêu đề không nằm trơ trọi cuối trang.
 
 ## Đầu vào và kết quả
 
@@ -53,6 +57,7 @@ Khi chưa có đề của giáo viên, skill thu thập 10–20 đề cùng kì 
 | **Ma trận** của trường (bắt buộc) | Bảng truy nguồn từng câu và bảng dạng theo ô ma trận, ngay trong chat |
 | **Đề ôn** thầy cô phát: ảnh, PDF, Word hoặc video | `De-on-tap-<Môn>.pdf`: Đề 01 và Đề 02 |
 | **Bộ đề sưu tầm**, nếu có | `Dap-an-<Môn>.pdf`: đáp án kèm giải thích |
+| | `Li-thuyet-<Môn>-<Chương>.pdf`: lí thuyết, công thức, câu hay gặp |
 
 Sau đó nói với agent: *"Dịch ngược đề này theo ma trận."* Quy trình đầy đủ nằm trong [SKILL.md](SKILL.md).
 

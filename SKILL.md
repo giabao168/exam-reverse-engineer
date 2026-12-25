@@ -1,6 +1,6 @@
 ---
 name: exam-reverse-engineer
-description: Dịch ngược đề ôn / đề kiểm tra của giáo viên (giữa kì, cuối kì, MỌI MÔN miễn có ma trận) - truy câu gốc trên mạng hay trong bank, xác định dạng và ô ma trận của từng câu, đếm dạng hay ra, rồi dựng lại đề luyện cùng dạng từ chính các câu đã truy ra. Dùng khi người dùng đưa ma trận đặc tả, đề ôn thầy phát (ảnh/PDF/Word/video) hoặc bank đề sưu tầm và muốn dịch ngược đề, tìm nguồn câu hỏi, quét đề trên web để kiểm dạng, có đề luyện giống đề thật, hoặc xuất PDF đề + đáp án để in.
+description: Dịch ngược đề ôn / đề kiểm tra của giáo viên (giữa kì, cuối kì, MỌI MÔN miễn có ma trận) - truy câu gốc trên mạng hay trong bank, xác định dạng và ô ma trận của từng câu, đếm dạng hay ra, rồi dựng lại đề luyện cùng dạng từ chính các câu đã truy ra, kèm đáp án và file lí thuyết. Dùng khi người dùng đưa ma trận đặc tả, đề ôn thầy phát (ảnh/PDF/Word/video) hoặc bank đề sưu tầm và muốn dịch ngược đề, tìm nguồn câu hỏi, quét đề trên web để kiểm dạng, có đề luyện giống đề thật, làm lí thuyết theo dạng hay hỏi, hoặc xuất PDF đề + đáp án + lí thuyết để in.
 ---
 
 # Dịch ngược đề theo ma trận
@@ -22,7 +22,7 @@ Giả thuyết làm việc: thầy cô ra đề bằng cách lấy câu từ đ�
 - **Ma trận đặc tả** của trường (bắt buộc — đây là "luật").
 - **Đề ôn thầy phát** (ảnh chụp, PDF, docx) — nguồn ưu tiên số 1.
 - Bank / bộ đề sưu tầm (thư mục). Thiếu cũng được, sẽ tìm trên web.
-- Có cần PDF in không. Số đề: mặc định 2, không cần hỏi.
+- Có cần PDF in không. Số đề: mặc định 2, không cần hỏi. Bộ bàn giao: mặc định **3 file** (đề, đáp án, lí thuyết); chỉ bỏ lí thuyết khi người dùng nói không cần.
 Làm việc trong thư mục người dùng chọn; file trung gian để trong `_work/` (đường dẫn ngắn — Windows giới hạn 260 ký tự).
 Chỉ làm đúng môn/việc được nhờ: file khác nằm chung thư mục (vd ma trận môn khác) thì để yên, không mở, không bình luận.
 
@@ -178,14 +178,19 @@ Bank lớn (> 50 KB chữ) → giao subagent đọc và trả: dạng ★ (lặp
 - Soi: `python -I -X utf8 scripts/pagefill.py out.pdf _work/sheet.png 6` (độ đầy từng trang + ảnh tổng quan) rồi `scripts/render.py out.pdf _work/png 80` và **Read từng trang PNG**: nhãn đồ thị đè nhau, lựa chọn xuống dòng xấu, trang thừa (chỉ còn "— HẾT —"), tiêu đề "PHẦN …" mồ côi cuối trang, bảng vỡ → sửa, in lại.
 - Chống tràn trang: `.part { break-after: avoid }`, `.q { break-inside: avoid }`; thiếu vài dòng thì thu lề @page (11 → 9 mm) hoặc đổi một câu có phương án ngắn từ 1 cột sang 2 cột. Đừng dùng `break-before: avoid` trên "HẾT" (kéo cả câu trước sang trang mới).
 - Cách người dùng (học sinh) đã chốt cho bản in, mặc định làm theo:
-  - **Đề và đáp án là hai file riêng** (người dùng chốt 25/12/2026): `De-on-tap-<Môn>.pdf` (Đề 01 → Đề 02, mỗi đề sang trang mới) và `Dap-an-<Môn>.pdf` (Đáp án 01 → Đáp án 02, mỗi đáp án sang trang mới). Lí thuyết, khi được yêu cầu, là file thứ ba `Li-thuyet-<Môn>-<Chương>.pdf` (cấu trúc ở mục 7b: theo bài → A. Lí thuyết, B. Công thức → C. Câu hay gặp, D. Dạng tính hay ra).
+  - **Đề, đáp án và lí thuyết là ba file riêng** (người dùng chốt 25/12/2026): `De-on-tap-<Môn>.pdf` (Đề 01 → Đề 02, mỗi đề sang trang mới) và `Dap-an-<Môn>.pdf` (Đáp án 01 → Đáp án 02, mỗi đáp án sang trang mới). Lí thuyết **luôn làm kèm**, là file thứ ba `Li-thuyet-<Môn>-<Chương>.pdf` (cấu trúc ở mục 7b: theo bài → A. Lí thuyết, B. Công thức → C. Câu hay gặp, D. Dạng tính hay ra).
   - **Kín đáo**: không ghi nguồn, "thầy", "dự đoán", "câu gốc", tên website; tên đề chỉ "ĐỀ 01/02"; nguồn từng câu chỉ báo trong chat.
   - **Đáp án**: khung bảng đáp án + bảng giải thích; câu tính: công thức → thay số = kết quả; câu lí thuyết dễ nhầm: một câu giải thích. Không chừa trang trống.
 - `print_pdf.sh` dùng **Chrome trước**, Edge sau, mỗi lần một profile tạm riêng, và báo lỗi nếu không ra file. (Edge bản 11/2026 có lúc thoát sau 1 giây mà không in, nhất là khi Edge của người dùng đang mở; Chrome in trong ~2 giây.)
 - Bài luyện riêng phần trả lời ngắn + tự luận (khi học sinh muốn luyện tính): chia theo dạng, chỉ ghi **tên dạng**, KHÔNG ghi cách làm (người dùng muốn tự nghiệm); gộp luôn câu TLN/tự luận của các đề đã soạn mà học sinh chưa làm; mỗi câu TLN có ô "ĐS: ……" bên phải; **tự luận sang trang riêng**; đáp án dồn 1 trang cuối (công thức → thay số → kết quả). Lý 12: 23 TLN + 7 TL = 4 trang.
 - Học sinh đã in bản cũ mà file có thêm trang mới → tách riêng các trang mới thành PDF nhỏ (PyMuPDF `insert_pdf`) để in bổ sung, đừng bắt in lại cả file.
 
-## 7b. File lí thuyết (cho học sinh mất gốc)
+## 7b. File lí thuyết (mặc định luôn làm)
+Làm sau khi đã truy nguồn và đếm dạng, vì nội dung lấy từ kết quả đó: chỉ viết phần thuộc ma trận, ưu tiên ý và dạng hay bị hỏi. Quét trắc nghiệm của bài trước khi viết (mục 7); xin phép quét gộp chung một lần với mục 3b.
+- **Môn tính toán** (Toán, Lí, Hoá…): theo thứ tự trang bên dưới, dùng khung của `assets/template.html`.
+- **Môn học thuộc** (Sử, Địa, GDKTPL…): theo mẫu `assets/lithuyet-template.html`; ý hay bị hỏi đưa thẳng vào đúng mục, không tách bảng hỏi–đáp riêng (mục 7).
+- **Tiếng Anh**: điểm ngữ pháp, từ vựng, mẹo từng dạng bài trong ma trận. **Ngữ văn**: đặc trưng thể loại, kiến thức tiếng Việt, cách trả lời từng kiểu câu đọc hiểu, dàn ý phần viết.
+
 Thứ tự trang đã chốt (Lý 12 Chương 1: 10 trang):
 1. **Theo bài** (Bài 1 → 6): khung công thức to (`.ct`), dòng giải thích kí hiệu + đơn vị, ô "Hiểu" (vì sao, bằng lời thường), ví dụ có số giải sẵn, dòng "Hay sai". Hình: sơ đồ chuyển thể, đồ thị t–τ (SVG). Bảng so sánh thay cho danh sách dài (vd bảng quá trình | chiều | thu/toả).
 2. **A. Lí thuyết** (bảng một trang) và **B. Công thức** (bảng "đã biết → cần tìm → công thức").
@@ -228,7 +233,7 @@ Những chỗ học sinh hỏi lại nhiều lần khi làm đề (Lý 12) — �
 - Rút kinh nghiệm: câu nào của đề thật có hoặc không có trong đề ôn, câu nào học sinh sai → ghi vào memory của môn đó.
 
 ## 8. Bàn giao
-Gửi PDF (SendUserFile), tóm tắt: nguồn đề thầy hay lấy, các đề đã soạn khớp ma trận ra sao, lỗi phát hiện trong đề nguồn, điều chưa kiểm được (câu cần hình, đáp án suy luận). Lưu memory tiến độ (nguồn ưu tiên, việc tiếp theo) để buổi sau làm tiếp.
+Gửi đủ 3 PDF: đề, đáp án, lí thuyết (SendUserFile), tóm tắt: nguồn đề thầy hay lấy, các đề đã soạn khớp ma trận ra sao, lỗi phát hiện trong đề nguồn, điều chưa kiểm được (câu cần hình, đáp án suy luận). Lưu memory tiến độ (nguồn ưu tiên, việc tiếp theo) để buổi sau làm tiếp.
 
 ## Ghi chú theo môn
 - **Toán, Lí, Hoá**: dạng = khung bài + số; luôn có check.py; hình/đồ thị vẽ SVG.
