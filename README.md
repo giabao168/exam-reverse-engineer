@@ -122,3 +122,7 @@ Chỉ cài, chưa dịch ngược đề hay tải bộ đề nào khi người d
 - Câu có công thức dạng ảnh trong file Word không lấy được chữ, agent phải xem hình hoặc bỏ câu đó.
 - Tự kiểm tra các script, không cần mạng: `python -X utf8 scripts/test_kho.py`, hiện `đạt` là ổn.
 - Repo không kèm đề hay bank câu hỏi nào. Đề tải từ web thuộc về nguồn gốc của nó: dùng để đối chiếu trên máy, đừng đăng lại, và xem điều khoản của từng trang.
+
+## Giấy phép
+
+[MIT](LICENSE). Bạn được tự do dùng, sửa và chia sẻ lại, miễn là giữ dòng bản quyền.
