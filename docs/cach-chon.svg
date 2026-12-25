@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="t d">
+  <title id="t">Cách skill chọn câu cho một ô ma trận</title>
+  <desc id="d">Ví dụ với ô Nhiệt dung riêng, thông hiểu. Dạng có trong 9 đề vào Đề 01. Dạng có trong 7 đề nhưng ngoài ma trận bị loại. Dạng có trong 6 đề vào Đề 02. Dạng có trong 3 đề không được lấy.</desc>
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif; fill: #22252a; }
+    .b { font-weight: 700; }
+    .m { fill: #666254; }
+    .but { fill: none; stroke: #d02828; stroke-width: 3.5; stroke-linecap: round; }
+  </style>
+  <rect x=".75" y=".75" width="958.5" height="428.5" rx="12" fill="#fffdf6" stroke="#d8d1be" stroke-width="1.5"/>
+  <text class="b" x="36" y="52" font-size="25">Ô ma trận: Nhiệt dung riêng, thông hiểu</text>
+  <text class="m" x="36" y="84" font-size="20">Mỗi dạng có trong bao nhiêu đề?</text>
+  <path d="M390 112V372" stroke="#8b8574" stroke-width="1.5"/>
+
+  <g font-size="22">
+    <text class="b" x="36" y="149">Tính nhiệt lượng đun nước</text>
+    <text class="m" x="36" y="213">Phương trình khí lí tưởng</text>
+    <text class="b" x="36" y="277">So sánh c của hai chất</text>
+    <text class="m" x="36" y="341">Đọc c từ đồ thị đun</text>
+  </g>
+  <rect x="391" y="124" width="306" height="36" fill="#1d5a4a"/>
+  <rect x="391" y="188" width="238" height="36" fill="#cfc9b8"/>
+  <rect x="391" y="252" width="204" height="36" fill="#1d5a4a"/>
+  <rect x="391" y="316" width="102" height="36" fill="#cfc9b8"/>
+  <g class="b" font-size="22">
+    <text x="709" y="150">9</text><text x="641" y="214">7</text><text x="607" y="278">6</text><text x="505" y="342">3</text>
+  </g>
+  <g font-size="22">
+    <text class="b" x="800" y="150">Đề 01</text>
+    <text x="726" y="214">Ngoài ma trận, loại</text>
+    <text class="b" x="800" y="278">Đề 02</text>
+  </g>
+  <path class="but" d="M868 125C838 113 786 120 781 142C778 164 832 170 862 162C889 153 886 128 846 119"/>
+  <path class="but" d="M866 253C836 242 787 248 782 270C779 292 833 298 863 290C889 281 885 256 848 247"/>
+  <path class="but" d="M30 209C110 201 210 211 306 203"/>
+  <text class="m" x="36" y="402" font-size="18">Số liệu minh hoạ</text>
+</svg>

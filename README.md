@@ -1,10 +1,42 @@
-# de-on-bam-ma-tran
+<p align="center">
+  <img src="docs/bia.svg" width="100%" alt="Đề ôn bám ma trận. Bút đỏ khoanh một ô trên tờ ma trận rồi nối sang câu hỏi tương ứng trong đề.">
+</p>
 
-Skill cho Claude Code và các agent đọc được `SKILL.md`: soạn đề ôn kiểm tra (giữa kì / cuối kì, môn bất kì) bám sát ma trận của trường, dựa trên các dạng hay gặp trong đề ôn và bộ đề sưu tầm, rồi xuất PDF đề và đáp án để in.
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude_Code-skill-1d3f36?style=flat-square" alt="Skill cho Claude Code">
+  <img src="https://img.shields.io/badge/Python-3.12+-1d3f36?style=flat-square" alt="Python 3.12 trở lên">
+  <img src="https://img.shields.io/badge/PDF-A4,_in_ngay-e03131?style=flat-square" alt="Xuất PDF A4">
+</p>
 
-**Cách cài nhanh nhất:** gửi câu này cho agent của bạn.
+Skill cho Claude Code và các agent đọc được `SKILL.md`. Đưa ma trận của trường cùng đề ôn thầy cô phát, agent sẽ soạn đề luyện giữa kì hoặc cuối kì khớp từng ô ma trận, kiểm lại đáp án rồi xuất PDF để in.
 
-> Cài skill này giúp tôi: https://github.com/giabao168/de-on-bam-ma-tran
+## Cài trong một câu
+
+Gửi câu này cho agent của bạn:
+
+```
+Cài skill này giúp tôi: https://github.com/giabao168/de-on-bam-ma-tran
+```
+
+Agent sẽ tự làm theo [phần hướng dẫn cài](#hướng-dẫn-cài-cho-agent) bên dưới.
+
+## Cách skill chọn câu
+
+Với mỗi ô ma trận, skill đếm xem dạng nào xuất hiện nhiều nhất trong đề thầy cô phát và các bộ đề cùng kì thi. Dạng ra nhiều mà nằm ngoài ma trận hoặc lệch mức độ thì bị loại.
+
+<p align="center">
+  <img src="docs/cach-chon.svg" width="820" alt="Ví dụ ô Nhiệt dung riêng, thông hiểu: dạng có trong 9 đề vào Đề 01, dạng có trong 6 đề vào Đề 02, dạng có trong 7 đề nhưng ngoài ma trận bị loại. Số liệu minh hoạ.">
+</p>
+
+## Bạn đưa gì, nhận gì
+
+| Bạn đưa | Bạn nhận |
+|---|---|
+| **Ma trận** của trường (bắt buộc) | `De-on-tap-<Môn>.pdf`: Đề 01 và Đề 02 |
+| **Đề ôn** thầy cô phát: ảnh, PDF, Word hoặc video | `Dap-an-<Môn>.pdf`: đáp án kèm giải thích |
+| **Bộ đề sưu tầm**, nếu có | Bảng đối chiếu trong chat: ô ma trận, dạng đã chọn, số đề có dạng đó |
+
+Rồi nói với agent: *"Soạn đề ôn bám ma trận này."* Quy trình đầy đủ nằm trong [SKILL.md](SKILL.md).
 
 ## Hướng dẫn cài cho agent
 
@@ -56,19 +88,9 @@ Lệnh thứ hai in ra độ đầy của từng trang là được. Xong thì x
 
 - Skill nằm ở đâu, bước kiểm tra có đạt không.
 - Nếu chưa thấy skill thì mở phiên mới.
-- Cách bắt đầu: đưa ma trận đặc tả và đề ôn (ảnh, PDF hoặc Word), rồi nói "soạn đề ôn bám ma trận này".
+- Cách bắt đầu: đưa ma trận và đề ôn, rồi nói "soạn đề ôn bám ma trận này".
 
 Chỉ cài, chưa soạn đề hay tải bộ đề nào khi người dùng chưa nhờ.
-
-## Cách dùng
-
-Đưa cho agent:
-
-- **Ma trận** của trường (bắt buộc)
-- **Đề ôn** thầy cô phát: ảnh, PDF, Word hoặc video
-- Bộ đề sưu tầm, nếu có
-
-Mặc định skill soạn 2 đề, xuất hai file PDF riêng cho đề và đáp án. Quy trình đầy đủ nằm trong [SKILL.md](SKILL.md).
 
 ## Lưu ý
 
