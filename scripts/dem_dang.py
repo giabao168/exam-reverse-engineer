@@ -40,9 +40,9 @@ def main():
         t = nfc(open(f, encoding="utf-8", errors="ignore").read())
         for i, part in enumerate(re.split(r"\n(?=\s*(?:ĐỀ|Đề)\s*(?:SỐ|số)?\s*\d+\b)", t)):
             seen = set()
-            for q in re.split(r"\n(?=\s*(?:\d+\.\s*)?C[âÂ][uU]\s*(?:hỏi\s*)?\d+)", "\n" + part)[1:]:
+            for q in re.split(r"\n(?=\s*(?:\d+\.\s*)?(?:C[âÂ][uU]|Question)\s*(?:hỏi\s*)?\d+)", "\n" + part)[1:]:
                 q = re.sub(r"\s+", " ", q).strip()
-                k = re.sub(r"\W+", "", re.sub(r"^\s*C[âÂ][uU]\s*(?:hỏi )?\d+", "", q)).lower()[:55]
+                k = re.sub(r"\W+", "", re.sub(r"^\s*(?:C[âÂ][uU]|Question)\s*(?:hỏi )?\d+", "", q)).lower()[:55]
                 if len(k) < 20 or k in seen:
                     continue
                 seen.add(k)

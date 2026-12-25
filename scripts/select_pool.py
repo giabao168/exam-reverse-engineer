@@ -5,7 +5,7 @@ Dùng: python -I -X utf8 select_pool.py pool.jsonl OUT.txt
 """
 import sys, json, re
 
-SLOTS = {  # ô ma trận -> (nhãn trong kho, số ứng viên in ra)
+SLOTS = {  # Vật lí 12 Chương 1: ô ma trận -> (nhãn trong kho, số ứng viên in ra); môn khác tự lấy ô có trong kho
     "I.1-2 Cấu trúc chất": (["I-cấu trúc"], 10),
     "I.3-4 Nội năng, ĐL1": (["I-nội năng/ĐL1"], 10),
     "I.5-6 Chiều truyền nhiệt": (["I-truyền nhiệt"], 10),
@@ -33,7 +33,7 @@ def src_weight(path_list):
             w = max(w, 2.2)
         elif p.startswith("ĐỀ"):
             w = max(w, 2.0)
-        elif p.startswith("vj_"):
+        elif p.startswith("khoahoc_"):
             w = max(w, 1.5)
         else:
             w = max(w, 1.2)
@@ -43,7 +43,10 @@ def src_weight(path_list):
 def main():
     rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
     out = open(sys.argv[2], "w", encoding="utf-8")
-    for slot, (labels, k) in SLOTS.items():
+    names = {r["slot"] for r in rows}
+    slots = SLOTS if any(n in ls for ls, _ in SLOTS.values() for n in names) else {
+        n: ([n], 10) for n in sorted(names - {"NGOÀI"})}
+    for slot, (labels, k) in slots.items():
         cand = [r for r in rows if r["slot"] in labels and not r["teacher"] and not r["img"] and len(r["text"]) > 40]
         for r in cand:
             r["score"] = src_weight(r["where"]) + 0.8 * (r["files"] - 1) + (0.5 if r["sol"] else 0)

@@ -1,16 +1,22 @@
 <p align="center">
-  <img src="docs/bia.svg" width="100%" alt="Đề ôn bám ma trận. Bút đỏ khoanh một ô trên tờ ma trận rồi nối sang câu hỏi tương ứng trong đề.">
+  <img src="docs/bia.svg" width="100%" alt="Đề ôn bám ma trận. Môn nào cũng chơi, miễn có ma trận. Bút đỏ khoanh một ô trên tờ ma trận rồi nối sang câu hỏi tương ứng trong đề.">
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/M%C3%B4n-n%C3%A0o_c%C5%A9ng_ch%C6%A1i-e03131?style=flat-square" alt="Môn nào cũng chơi">
   <img src="https://img.shields.io/badge/Claude_Code-skill-1d3f36?style=flat-square" alt="Skill cho Claude Code">
   <img src="https://img.shields.io/badge/Python-3.12+-1d3f36?style=flat-square" alt="Python 3.12 trở lên">
-  <img src="https://img.shields.io/badge/PDF-A4,_in_ngay-e03131?style=flat-square" alt="Xuất PDF A4">
 </p>
 
-Skill cho Claude Code và các agent đọc được `SKILL.md`. Đưa ma trận của trường cùng đề ôn thầy cô phát, agent sẽ soạn đề luyện giữa kì hoặc cuối kì khớp từng ô ma trận, kiểm lại đáp án rồi xuất PDF để in.
+<h1 align="center">CHẤN ĐỘNG: ném tờ ma trận vào, đề ôn tự chui ra</h1>
 
-## Cài trong một câu
+Cả lớp còn đang gào "thầy ơi thi vô cái gì", bạn đã in xong hai đề kèm đáp án, pha ly trà đá, ngồi gác chân nhìn đời.
+
+Máy photocopy đầu ngõ xin nghỉ phép. Cuốn đề cương dày cộp tự thấy mình thừa thãi. Tờ ma trận, thứ xưa nay phát ra chỉ để kẹp vở, bỗng thành **tấm bản đồ kho báu**.
+
+**Toán, Lí, Hoá, Sinh, Văn, Sử, Địa, Anh, Tin, Công nghệ, GDKTPL.** Trường bạn sáng nay vừa đẻ ra môn Triết học Trà sữa? Có ma trận là chiến.
+
+## Cài trong một câu, nhanh hơn mở nắp bút
 
 Gửi câu này cho agent của bạn:
 
@@ -18,7 +24,28 @@ Gửi câu này cho agent của bạn:
 Cài skill này giúp tôi: https://github.com/giabao168/de-on-bam-ma-tran
 ```
 
-Agent sẽ tự làm theo [phần hướng dẫn cài](#hướng-dẫn-cài-cho-agent) bên dưới.
+Hết. Agent tự đọc [phần hướng dẫn cài](#hướng-dẫn-cài-cho-agent) rồi tự làm, bạn chỉ việc ngồi đó toả ra khí chất.
+
+## Nó đáng sợ tới mức nào?
+
+**Thám tử lừng danh cũng phải xin học nghề.** Đưa đề thầy cô phát, nó lần theo từng cụm chữ, lục kho trên máy rồi lùng khắp web để tìm câu gốc: link nào, giữ nguyên hay đổi số, chắc chắn tới đâu.
+
+**Quét đề như máy hút bụi công nghiệp.** Không có đề của thầy cô? Nó gom đề cùng kì thi từ các trang phổ biến về, xếp hàng, điểm danh từng dạng. Hung hãn nhưng có học: hỏi bạn trước khi quét, đọc `robots.txt`, trang nào không cho thì cúi chào đi ra.
+
+**Lạnh lùng hơn giám thị hành lang.** Dạng ra nhiều mà ngoài ma trận? Loại. Lệch mức độ? Loại. Năn nỉ? Vẫn loại.
+
+**Đa nghi hơn cả thầy chấm chéo.** Môn tính toán thì viết code tính lại từng đáp số. Môn lí thuyết thì đối chiếu với sách. Đề trên mạng sai, nó bắt lỗi luôn đề trên mạng.
+
+**In đẹp tới mức không nỡ làm bài.** PDF khổ A4, đề và đáp án tách riêng, có bước soi từng trang để không câu nào bị chém đôi giữa hai tờ giấy.
+
+| Thời tiền sử | Kỉ nguyên ma trận |
+|---|---|
+| Ôn cả cuốn sách, thi trúng đúng trang bỏ qua | Ôn đúng ô ma trận, đúng mức độ |
+| "Chắc thầy không ra phần này đâu" | Đếm xem dạng đó có trong bao nhiêu đề |
+| Tải ba chục đề về rồi để đó ngắm | Agent đọc hộ, chọn ra hai đề đáng làm |
+| Dò đáp án trên mạng, ba trang ba đáp án | Đáp án được tính lại, kèm giải thích |
+
+<sub>Chém gió có trách nhiệm: phần trên nói quá cho vui. Skill không biết trước đề thật và không hứa điểm số, bạn vẫn phải tự làm bài. Từ đây trở xuống là nói thật.</sub>
 
 ## Cách skill chọn câu
 
@@ -94,5 +121,7 @@ Chỉ cài, chưa soạn đề hay tải bộ đề nào khi người dùng chư
 
 ## Lưu ý
 
-- Từ khoá phân loại trong `scripts/build_pool.py` và các ô ma trận trong `scripts/select_pool.py` đang viết cho Vật lí 12 Chương 1. Dùng cho môn khác thì agent phải đổi theo ma trận môn đó.
-- Repo không kèm đề hay bank câu hỏi nào. Đề tải từ web thuộc về nguồn gốc của nó, hãy xem điều khoản của từng trang trước khi tải hoặc chia sẻ lại.
+- **Môn nào cũng dùng được**: agent viết một file `o.json` từ ma trận môn đó để phân ô câu hỏi (mẫu ở đầu `scripts/build_pool.py`). Bộ từ khoá có sẵn là của Vật lí 12 Chương 1. Môn không chia câu đánh số như Ngữ văn thì agent đọc và chọn trực tiếp.
+- Câu có công thức dạng ảnh trong file Word không lấy được chữ, agent phải xem hình hoặc bỏ câu đó.
+- Tự kiểm tra các script, không cần mạng: `python -X utf8 scripts/test_kho.py`, hiện `đạt` là ổn.
+- Repo không kèm đề hay bank câu hỏi nào. Đề tải từ web thuộc về nguồn gốc của nó: dùng để đối chiếu trên máy, đừng đăng lại, và xem điều khoản của từng trang.

@@ -1,15 +1,17 @@
 """Kho câu: tách câu từ mọi file .txt nguồn, phân ô ma trận, gộp trùng, đếm lặp.
 
-Dùng: python -I -X utf8 build_pool.py OUT_PREFIX queries.json DIR [DIR ...]
+Dùng: python -I -X utf8 build_pool.py OUT_PREFIX queries.json DIR [DIR ...] [--o o.json]
+o.json (mọi môn): {"ngoai": ["cụm ngoài phạm vi"], "o": [{"ten": "I.1 Chiến tranh lạnh", "phan": [1], "rx": "regex chữ thường"}]}
+  Xét lần lượt, ô đầu tiên khớp thì lấy; bỏ "phan" nếu ô nằm ở mọi phần. Không có --o thì dùng bộ từ khoá Vật lí 12 Chương 1.
 Ra: OUT_PREFIX.jsonl (mỗi cụm 1 dòng) và OUT_PREFIX_summary.txt
 """
 import sys, os, re, glob, json, unicodedata
 from collections import defaultdict
 
-SEC_RE = re.compile(r"^\s*(?:PHẦN|Phần)\s*(IV|III|II|I|[1-4])\b", re.I)
+SEC_RE = re.compile(r"^\s*(?:PHẦN|Phần|PART)\s*(IV|III|II|I|[1-4])\b", re.I)
 TL_RE = re.compile(r"TỰ LUẬN|Tự luận", re.I)
 DE_RE = re.compile(r"^\s*(?:ĐỀ|Đề)\s*(?:SỐ|số)?\s*(\d+)\b")
-Q_RE = re.compile(r"^\s*(?:Câu|CÂU)\s*(\d+)\s*[\.:]?\s*(?:\((?:[^)]{0,20})\))?\s*(?:\[[A-Za-zĐđ]{1,3}\])?\s*(.*)$")
+Q_RE = re.compile(r"^\s*(?:Câu|CÂU|Question|QUESTION)\s*(\d+)\s*[\.:]?\s*(?:\((?:[^)]{0,20})\))?\s*(?:\[[A-Za-zĐđ]{1,3}\])?\s*(.*)$")
 SOL_RE = re.compile(r"^\s*(Hướng dẫn giải|HƯỚNG DẪN GIẢI|Lời giải|LỜI GIẢI|Giải:|Đáp án\s*[:\-]?|ĐÁP ÁN)", re.I)
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "1": 1, "2": 2, "3": 3, "4": 4}
 
@@ -40,8 +42,18 @@ def stem_of(part, text):
     return re.split(r"\n\s*A[\.\)]|\sA\.\s", text)[0] if part in (0, 1) else text
 
 
+O_CFG = None  # nội dung o.json khi có --o
+
+
 def classify(part, text):
     t = norm(stem_of(part, text))
+    if O_CFG:
+        if any(norm(k) in t for k in O_CFG.get("ngoai", [])):
+            return "NGOÀI"
+        for o in O_CFG["o"]:
+            if (part or 1) in o.get("phan", [1, 2, 3, 4]) and re.search(unicodedata.normalize("NFC", o["rx"]), t, re.I):
+                return o["ten"]
+        return f"KHÁC-P{part or 1}"
     if any(k in t for k in OUT_KW):
         return "NGOÀI"
     has_num = bool(re.search(r"\d+[.,]?\d*\s*(°|℃|k\b|j\b|kj|w\b|kg|g\b|lít|cm|m3|pa)", t))
@@ -123,6 +135,11 @@ def split_file(path):
 
 
 def main():
+    global O_CFG
+    if "--o" in sys.argv:
+        i = sys.argv.index("--o")
+        O_CFG = json.load(open(sys.argv[i + 1], encoding="utf-8"))
+        del sys.argv[i:i + 2]
     out, qfile, dirs = sys.argv[1], sys.argv[2], sys.argv[3:]
     # Dò câu thầy bằng chữ gốc (không che số), chỉ dùng cụm đủ dài để tránh khớp bừa
     teacher = {k: [flat(x) for x in v if len(flat(x)) >= 9] for k, v in json.load(open(qfile, encoding="utf-8")).items()}
