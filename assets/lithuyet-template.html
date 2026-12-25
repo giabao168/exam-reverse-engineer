@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lịch sử 12 – Bài 8</title>
+<style>
+  @page {
+    size: A4; margin: 13mm 15mm 15mm 17mm;
+    @bottom-left  { content: "Lịch sử 12 · Bài 8 · Kháng chiến chống Mỹ, cứu nước"; font: 8.5pt "Segoe UI", sans-serif; color: #8a8a8a; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 600 8.5pt Bahnschrift, sans-serif; color: #a4161a; }
+  }
+  :root { --ink: #1c1c1e; --acc: #a4161a; --mute: #6e6e73; --line: #d4d4d4; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Calibri, sans-serif; font-size: 10.8pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .hd, h2, .gd, .lab, th, .kick, .flow { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+
+  /* Khối tên bài */
+  .kick { font-size: 9.5pt; letter-spacing: .16em; color: var(--acc); font-weight: 600; margin: 0; }
+  .hd { font-size: 21pt; font-weight: 600; line-height: 1.15; margin: 2px 0 0; }
+  .hd span { color: var(--acc); font-weight: 300; }
+  .top { border-bottom: 1.4px solid var(--ink); padding-bottom: 7px; margin-bottom: 4px; }
+
+  /* Mục lớn I–IV */
+  h2 { font-size: 14pt; font-weight: 600; margin: 12px 0 4px; padding-bottom: 2px; border-bottom: 0.6px solid var(--ink); break-after: avoid; }
+  h2 .no { color: var(--acc); margin-right: 6px; }
+  h3 { font-family: Bahnschrift, sans-serif; font-size: 11.5pt; font-weight: 600; margin: 6px 0 1px; break-after: avoid; }
+
+  /* Tiêu đề giai đoạn: năm in to + đường kẻ chạy tới lề phải */
+  .gd { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 1px; break-after: avoid; }
+  .gd .y { font-size: 17pt; font-weight: 700; color: var(--acc); white-space: nowrap; }
+  .gd .t { font-size: 12pt; font-weight: 600; white-space: nowrap; }
+  .gd::after { content: ""; flex: 1; border-bottom: 0.6px solid var(--line); transform: translateY(-4px); }
+
+  /* Mũi tên = "dẫn tới" (chỉ dùng một nghĩa này) */
+  i { font-style: normal; color: var(--acc); font-weight: 700; }
+
+  /* Dòng mạch: kết cục giai đoạn trước (xám) → Mỹ → Ta → kết cục giai đoạn này (đậm) */
+  .flow { font-size: 10.8pt; margin: 0 0 4px; break-after: avoid; }
+  /* Mỗi nút không bị cắt; chỉ xuống dòng trước mũi tên (mũi tên dính với nút sau) */
+  .flow > span { white-space: nowrap; }
+  .flow i { margin: 0 2px; }
+  .flow .fr { color: var(--mute); }
+  .flow .to { font-weight: 700; }
+  .flow u { text-decoration: none; font-size: 8.6pt; font-weight: 600; letter-spacing: .1em; color: var(--mute); margin-right: 4px; }
+
+  /* Nhãn Miền Nam / Miền Bắc */
+  .lab { font-size: 9.6pt; font-weight: 600; letter-spacing: .14em; color: var(--acc); margin: 6px 0 1px; break-after: avoid; }
+
+  ul { margin: 0 0 2px; padding-left: 17px; list-style: square; }
+  li { margin: 1px 0; break-inside: avoid; }
+  li::marker { color: var(--acc); }
+  ul ul { list-style: "–  "; padding-left: 18px; }
+  ul ul li::marker { color: var(--mute); }
+  ul ul ul { list-style: "•  "; }
+  b { font-weight: 700; }
+  /* Nhãn ý cấp 1 (đậm) và nhãn phụ (xám) để tách tầng thông tin */
+  .k { font-weight: 600; }
+  .s { color: var(--mute); }
+
+  /* Bảng chỉ kẻ ngang */
+  table { border-collapse: collapse; width: 100%; margin: 4px 0 4px; border-top: 1.4px solid var(--ink); border-bottom: 1.4px solid var(--ink); }
+  th { text-align: left; vertical-align: bottom; font-size: 9.6pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-bottom: 0.8px solid var(--ink); }
+  td { padding: 3px 6px; vertical-align: top; font-size: 10.5pt; line-height: 1.35; border-bottom: 0.4px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td.y { white-space: nowrap; font-family: Bahnschrift, sans-serif; font-weight: 600; color: var(--acc); }
+  tr { break-inside: avoid; }
+  .note { margin: 4px 0 0; font-size: 10.4pt; }
+  .note .lb { color: var(--acc); font-weight: 700; }
+
+  /* Mỗi mục nằm trọn một trang: không cắt giữa chừng, thà chừa trống cuối trang */
+  section { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <p class="kick">LỊCH SỬ 12 · BÀI 8</p>
+  <p class="hd">Cuộc kháng chiến chống Mỹ, cứu nước <span>1954 – 1975</span></p>
+</div>
+
+<section>
+<h2><span class="no">I.</span>Bối cảnh lịch sử</h2>
+<h3>Thế giới</h3>
+<ul>
+  <li>Chiến tranh lạnh, đối đầu Đông – Tây ngày càng căng thẳng.</li>
+  <li>Phong trào giải phóng dân tộc, hoà bình, dân chủ phát triển mạnh.</li>
+  <li>Liên Xô, Trung Quốc, Đông Âu xây dựng CNXH đạt nhiều thành tựu.</li>
+</ul>
+<h3>Trong nước</h3>
+<ul>
+  <li><span class="k">Hiệp định Giơ-ne-vơ</span> (21-7-1954):
+    <ul>
+      <li>Tạm chia 2 miền ở <b>vĩ tuyến 17</b> (sông Bến Hải – cầu Hiền Lương).</li>
+      <li>Hẹn tổng tuyển cử 7-1956 <i>→</i>&nbsp;bị Mỹ – Diệm phá, không thực hiện được.</li>
+    </ul></li>
+  <li><span class="k">Miền Bắc:</span> hoàn toàn giải phóng <i>→</i>&nbsp;có điều kiện làm nhiệm vụ cách mạng cho cả nước.</li>
+  <li><span class="k">Miền Nam:</span> Mỹ thay chân Pháp, dựng chính quyền <b>Ngô Đình Diệm</b>.
+    <ul>
+      <li><span class="s">Âm mưu:</span> chia cắt lâu dài Việt Nam.</li>
+      <li>Biến miền Nam thành <b>thuộc địa kiểu mới</b> và căn cứ quân sự của Mỹ.</li>
+    </ul></li>
+  <li><span class="k">Nhiệm vụ hai miền</span> (Đại hội III của Đảng, 9-1960):
+    <ul>
+      <li>Miền Bắc – hậu phương lớn: vai trò <b>quyết định nhất</b>.</li>
+      <li>Miền Nam – tiền tuyến lớn: vai trò <b>quyết định trực tiếp</b>.</li>
+    </ul></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">II.</span>Các giai đoạn phát triển</h2>
+<p class="flow"><u>ĐỌC THEO HÀNG</u>ta thắng lớn <i>→</i>&nbsp;chiến lược của Mỹ phá sản <i>→</i>&nbsp;Mỹ chuyển sang chiến lược ở hàng dưới</p>
+<table>
+  <tr><th style="width:15%">Giai đoạn</th><th style="width:28%">Chiến lược của Mỹ</th><th style="width:16%">Lực lượng chính</th><th>Ta thắng lớn → kết cục</th></tr>
+  <tr><td class="y">1954 – 1960</td><td>Dựng chính quyền Ngô Đình Diệm</td><td>Quân Diệm</td><td>Đồng khởi <i>→</i>&nbsp;chính quyền Diệm lung lay</td></tr>
+  <tr><td class="y">1961 – 1965</td><td>“Chiến tranh đặc biệt”</td><td>Quân Sài Gòn</td><td>Ấp Bắc, Bình Giã <i>→</i>&nbsp;<b>phá sản</b></td></tr>
+  <tr><td class="y">1965 – 1968</td><td>“Chiến tranh cục bộ”</td><td><b>Quân Mỹ</b></td><td>Vạn Tường, Mậu Thân 1968 <i>→</i>&nbsp;<b>phá sản</b></td></tr>
+  <tr><td class="y">1969 – 1973</td><td>“Việt Nam hoá chiến tranh”</td><td>Quân Sài Gòn</td><td>Tiến công 1972, “Điện Biên Phủ trên không” <i>→</i>&nbsp;<b>Hiệp định Pa-ri</b></td></tr>
+  <tr><td class="y">1973 – 1975</td><td>“Bình định – lấn chiếm”</td><td>Quân Sài Gòn</td><td>Phước Long, Xuân 1975 <i>→</i>&nbsp;<b>30-4-1975</b></td></tr>
+</table>
+<p class="note"><span class="lb">Lưu ý ·</span> “Đặc biệt” và “Việt Nam hoá” đều do quân Sài Gòn đánh là chính (“dùng người Việt đánh người Việt”); chỉ có “Cục bộ” là <b>quân Mỹ</b> trực tiếp đánh.</p>
+</section>
+
+<section>
+<div class="gd"><span class="y">1954 – 1960</span><span class="t">Đồng khởi ở miền Nam, xây dựng miền Bắc</span></div>
+<p class="flow"><span class="fr">Mỹ – Diệm phá Hiệp định, đàn áp</span> <i>→</i>&nbsp;<span><u>TA</u>Nghị quyết 15, Đồng khởi</span> <i>→</i>&nbsp;<span class="to">Mặt trận Dân tộc giải phóng ra đời</span></p>
+<p class="lab">MIỀN NAM</p>
+<ul>
+  <li><span class="k">1954 – 1958:</span> đấu tranh chính trị.
+    <ul>
+      <li>Đòi thi hành Hiệp định Giơ-ne-vơ, đòi tự do dân chủ; chống khủng bố, đàn áp.</li>
+      <li><span class="s">Mục tiêu:</span> giữ gìn lực lượng. Từ 1957 bắt đầu kết hợp đấu tranh vũ trang.</li>
+    </ul></li>
+  <li><span class="k">1959 – 1960:</span> phong trào <b>Đồng khởi</b>.
+    <ul>
+      <li><span class="s">Mở đường:</span> <b>Nghị quyết 15</b> (1-1959): dùng bạo lực cách mạng lật đổ Mỹ – Diệm.</li>
+      <li><span class="s">Nổ ra đầu tiên:</span> Vĩnh Thạnh (Bình Định), Bác Ái (Ninh Thuận), Trà Bồng (Quảng Ngãi).</li>
+      <li><span class="s">Tiêu biểu:</span> <b>Bến Tre</b> (17-1-1960), bà Nguyễn Thị Định lãnh đạo.</li>
+    </ul></li>
+  <li><span class="k">Ý nghĩa Đồng khởi:</span>
+    <ul>
+      <li>Giáng đòn nặng vào chính sách thực dân mới của Mỹ, làm lung lay chính quyền Diệm.</li>
+      <li>Chuyển cách mạng miền Nam <b>từ giữ gìn lực lượng sang tiến công</b>.</li>
+      <li>Tạo đà ra đời <b>Mặt trận Dân tộc giải phóng miền Nam Việt Nam</b> (20-12-1960).</li>
+    </ul></li>
+</ul>
+<p class="lab">MIỀN BẮC</p>
+<ul>
+  <li><span class="k">1954 – 1957:</span> cải cách ruộng đất, khôi phục kinh tế.
+    <ul>
+      <li>6 đợt giảm tô, 4 đợt cải cách ruộng đất <i>→</i>&nbsp;<b>“Người cày có ruộng”</b> thành hiện thực.</li>
+    </ul></li>
+  <li><span class="k">1958 – 1960:</span> cải tạo quan hệ sản xuất.
+    <ul>
+      <li><span class="s">Khâu chính:</span> <b>hợp tác hoá nông nghiệp</b>; <span class="s">trọng tâm:</span> kinh tế quốc doanh.</li>
+    </ul></li>
+  <li><span class="k">Ý nghĩa:</span> miền Bắc thành <b>hậu phương vững chắc</b>, căn cứ địa cách mạng của cả nước.</li>
+</ul>
+</section>
+
+<section>
+<div class="gd"><span class="y">1961 – 1965</span><span class="t">Chống “Chiến tranh đặc biệt”</span></div>
+<p class="flow"><span class="fr">Đồng khởi thắng</span> <i>→</i>&nbsp;<span><u>MỸ</u>“Chiến tranh đặc biệt”</span> <i>→</i>&nbsp;<span><u>TA</u>Ấp Bắc, Bình Giã</span> <i>→</i>&nbsp;<span class="to">phá sản (giữa 1965)</span></p>
+<p class="lab">MIỀN NAM</p>
+<ul>
+  <li><span class="k">Mỹ:</span> từ 1961 chuyển sang <b>“Chiến tranh đặc biệt”</b>.
+    <ul>
+      <li><span class="s">Lực lượng:</span> <b>quân đội Sài Gòn</b>, do cố vấn Mỹ chỉ huy, dùng vũ khí Mỹ.</li>
+      <li><span class="s">Thủ đoạn:</span> dồn dân lập <b>“ấp chiến lược”</b> (“xương sống” của chiến lược).</li>
+      <li><span class="s">Chiến thuật:</span> “trực thăng vận”, “thiết xa vận”.</li>
+    </ul></li>
+  <li><span class="k">Ta:</span> đánh trên <b>3 vùng chiến lược</b> (rừng núi, đồng bằng, đô thị) bằng <b>3 mũi giáp công</b> (chính trị, quân sự, binh vận).</li>
+  <li><span class="k">Thắng lợi:</span>
+    <ul>
+      <li><span class="s">Quân sự:</span>
+        <ul>
+          <li><b>Ấp Bắc</b> (Mỹ Tho, 1-1963), bắn rơi nhiều trực thăng <i>→</i>&nbsp;mở ra khả năng đánh bại chiến lược này.</li>
+          <li>Bình Giã (1964), An Lão, Ba Gia, Đồng Xoài (1965) <i>→</i>&nbsp;làm chiến lược <b>phá sản</b>.</li>
+        </ul></li>
+      <li><span class="s">Chính trị:</span> học sinh, sinh viên, Phật tử, “Đội quân tóc dài” đấu tranh (hoà thượng Thích Quảng Đức tự thiêu, 6-1963) <i>→</i>&nbsp;<b>chính quyền Diệm sụp đổ</b> (11-1963).</li>
+      <li><span class="s">Phá ấp chiến lược:</span> đến <b>giữa 1965</b>, ấp chiến lược về cơ bản bị phá sản.</li>
+    </ul></li>
+</ul>
+<p class="lab">MIỀN BẮC</p>
+<ul>
+  <li>Thực hiện <b>kế hoạch 5 năm lần thứ nhất</b> (1961 – 1965): xây dựng cơ sở vật chất của CNXH.</li>
+  <li>Chi viện miền Nam qua:
+    <ul>
+      <li><b>Đường Trường Sơn</b> (đường Hồ Chí Minh trên bộ, mở từ 5-1959).</li>
+      <li><b>Đường Hồ Chí Minh trên biển</b> (những con “tàu không số”).</li>
+    </ul></li>
+</ul>
+</section>
+
+<section>
+<div class="gd"><span class="y">1965 – 1968</span><span class="t">Chống “Chiến tranh cục bộ”</span></div>
+<p class="flow"><span class="fr">“Đặc biệt” phá sản</span> <i>→</i>&nbsp;<span><u>MỸ</u>“Chiến tranh cục bộ”</span> <i>→</i>&nbsp;<span><u>TA</u>Vạn Tường, Mậu Thân 1968</span> <i>→</i>&nbsp;<span class="to">phá sản (1968)</span></p>
+<p class="lab">MIỀN NAM</p>
+<ul>
+  <li><span class="k">Mỹ:</span> từ giữa 1965 chuyển sang <b>“Chiến tranh cục bộ”</b>.
+    <ul>
+      <li><span class="s">Lực lượng:</span> <b>quân Mỹ</b> là chính, cùng quân đồng minh và quân Sài Gòn.</li>
+      <li><span class="s">Thủ đoạn:</span> hành quân “tìm diệt” và “bình định”; đồng thời ném bom phá hoại miền Bắc.</li>
+    </ul></li>
+  <li><span class="k">Thắng lợi:</span>
+    <ul>
+      <li><span class="s">Quân sự:</span>
+        <ul>
+          <li><b>Núi Thành, Vạn Tường</b> (Quảng Ngãi, 1965): thắng lợi mở đầu khi đánh quân Mỹ.</li>
+          <li>Đánh bại 2 mùa khô: 1965 – 1966 và 1966 – 1967.</li>
+          <li><b>Tổng tiến công và nổi dậy Tết Mậu Thân 1968</b>: đánh đồng loạt vào các đô thị, kể cả Toà Đại sứ Mỹ ở Sài Gòn.</li>
+        </ul></li>
+      <li><span class="s">Chính trị:</span> đô thị đấu tranh đòi Mỹ rút quân; uy tín Mặt trận Dân tộc giải phóng nâng cao.</li>
+      <li><span class="s">Ngoại giao:</span> từ đầu <b>1967</b> thành một mặt trận; năm 1968 đàm phán Việt Nam – Mỹ ở Pa-ri.</li>
+    </ul></li>
+  <li><span class="k">Ý nghĩa Mậu Thân 1968:</span>
+    <ul>
+      <li>Làm <b>phá sản “Chiến tranh cục bộ”</b>.</li>
+      <li>Buộc Mỹ ngừng ném bom miền Bắc (cuối 1968) và chịu <b>đàm phán ở Pa-ri</b>.</li>
+    </ul></li>
+</ul>
+<p class="lab">MIỀN BẮC</p>
+<ul>
+  <li><span class="k">Chống chiến tranh phá hoại lần thứ nhất:</span>
+    <ul>
+      <li><span class="s">Cái cớ:</span> Mỹ dựng <b>“sự kiện Vịnh Bắc Bộ”</b> (8-1964) <i>→</i>&nbsp;từ 1965 ném bom miền Bắc.</li>
+      <li><span class="s">Mục đích của Mỹ:</span> phá tiềm lực miền Bắc, ngăn chi viện cho miền Nam.</li>
+      <li><span class="s">Kết quả:</span> bắn rơi <b>3 243 máy bay</b>, bắn chìm 143 tàu chiến.</li>
+    </ul></li>
+  <li><span class="k">Làm nghĩa vụ hậu phương:</span>
+    <ul>
+      <li><span class="s">Khẩu hiệu:</span> <b>“Thóc không thiếu một cân, quân không thiếu một người”</b>.</li>
+      <li><span class="s">Phong trào:</span> “Ba sẵn sàng” (thanh niên), “Ba đảm đang” (phụ nữ).</li>
+      <li><span class="s">Bác Hồ (7-1966):</span> <b>“Không có gì quý hơn độc lập, tự do”</b>.</li>
+    </ul></li>
+</ul>
+</section>
+
+<section>
+<div class="gd"><span class="y">1969 – 1973</span><span class="t">Chống “Việt Nam hoá chiến tranh”</span></div>
+<p class="flow"><span class="fr">“Cục bộ” phá sản</span> <i>→</i>&nbsp;<span><u>MỸ</u>“Việt Nam hoá”</span> <i>→</i>&nbsp;<span><u>TA</u>Tiến công 1972, thắng B-52</span> <i>→</i>&nbsp;<span class="to">Hiệp định Pa-ri (1973)</span></p>
+<p class="lab">MIỀN NAM</p>
+<ul>
+  <li><span class="k">Mỹ:</span> từ 1969 chuyển sang <b>“Việt Nam hoá chiến tranh”</b>.
+    <ul>
+      <li><span class="s">Lực lượng:</span> <b>quân Sài Gòn</b> là chính; Mỹ hỗ trợ hoả lực, không quân, hậu cần.</li>
+      <li><span class="s">Bản chất:</span> <b>“dùng người Việt đánh người Việt”</b>.</li>
+      <li><span class="s">Thủ đoạn:</span>
+        <ul>
+          <li>Mỹ rút dần quân về nước, nhưng vẫn viện trợ quân sự cho Sài Gòn.</li>
+          <li>Mở rộng chiến tranh sang <b>Cam-pu-chia</b> (1970) và <b>Lào</b> (1971).</li>
+          <li>Dùng ngoại giao hạn chế Liên Xô, Trung Quốc giúp ta.</li>
+        </ul></li>
+    </ul></li>
+  <li><span class="k">Thắng lợi:</span>
+    <ul>
+      <li><span class="s">Chính trị:</span>
+        <ul>
+          <li><b>Chính phủ Cách mạng lâm thời</b> Cộng hoà miền Nam Việt Nam ra đời (6-1969).</li>
+          <li>Hội nghị cấp cao ba nước Đông Dương (4-1970): quyết tâm đoàn kết chống Mỹ.</li>
+        </ul></li>
+      <li><span class="s">Quân sự:</span>
+        <ul>
+          <li>Đánh bại cuộc hành quân sang Cam-pu-chia (1970).</li>
+          <li>Đánh bại cuộc hành quân “Lam Sơn 719” ở <b>Đường 9 – Nam Lào</b> (1971).</li>
+          <li>Chiến dịch Cánh đồng Chum – Xiêng Khoảng (Lào, 1972) thắng lợi.</li>
+          <li><b>Tiến công chiến lược 1972</b>: chọc thủng 3 phòng tuyến Quảng Trị, Tây Nguyên, Đông Nam Bộ <i>→</i>&nbsp;Mỹ phải “Mỹ hoá” trở lại.</li>
+          <li>Thành cổ Quảng Trị: chiến đấu <b>81 ngày đêm</b> (1972).</li>
+        </ul></li>
+      <li><span class="s">Ngoại giao:</span> đàm phán 4 bên ở Pa-ri từ 25-1-1969.</li>
+    </ul></li>
+</ul>
+<p class="lab">MIỀN BẮC – “ĐIỆN BIÊN PHỦ TRÊN KHÔNG”</p>
+<ul>
+  <li>“Việt Nam hoá” sắp phá sản <i>→</i>&nbsp;từ 4-1972, Mỹ gây chiến tranh phá hoại miền Bắc lần thứ hai.</li>
+  <li><b>18 – 29-12-1972</b>: Mỹ dùng <b>B-52</b> đánh Hà Nội, Hải Phòng suốt 12 ngày đêm.
+    <ul>
+      <li><span class="s">Mục đích:</span> ép ta kí hiệp định có lợi cho Mỹ.</li>
+      <li>Phố Khâm Thiên, bệnh viện Bạch Mai bị tàn phá.</li>
+    </ul></li>
+  <li><span class="s">Kết quả:</span> ta bắn rơi <b>81 máy bay, có 34 B-52</b> (xác B-52 còn ở hồ Hữu Tiệp).</li>
+  <li><span class="s">Ý nghĩa:</span> buộc Mỹ <b>kí Hiệp định Pa-ri</b>.</li>
+  <li><span class="s">Hậu phương:</span> vẫn chi viện sức người, sức của cho miền Nam, Lào, Cam-pu-chia.</li>
+</ul>
+<p class="lab">HIỆP ĐỊNH PA-RI (27-1-1973)</p>
+<ul>
+  <li>Lê Đức Thọ đàm phán với Kít-xinh-giơ.</li>
+  <li>Bà <b>Nguyễn Thị Bình</b> kí thay mặt Chính phủ Cách mạng lâm thời.</li>
+  <li><span class="s">Nội dung chính:</span>
+    <ul>
+      <li>Mỹ tôn trọng <b>độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ</b> của Việt Nam.</li>
+      <li>Mỹ <b>rút hết quân</b> trong 60 ngày.</li>
+    </ul></li>
+  <li><span class="s">Ý nghĩa:</span> Mỹ rút hết quân <i>→</i>&nbsp;tạo thời cơ giải phóng miền Nam.</li>
+</ul>
+</section>
+
+<section>
+<div class="gd"><span class="y">1973 – 1975</span><span class="t">Giải phóng hoàn toàn miền Nam</span></div>
+<p class="flow"><span class="fr">Mỹ rút quân</span> <i>→</i>&nbsp;<span><u>ĐỊCH</u>“bình định – lấn chiếm”</span> <i>→</i>&nbsp;<span><u>TA</u>Phước Long, Xuân 1975</span> <i>→</i>&nbsp;<span class="to">30-4-1975</span></p>
+<p class="lab">MIỀN NAM</p>
+<ul>
+  <li><span class="k">Địch:</span> từ 3-1973 mở chiến dịch “tràn ngập lãnh thổ”, <b>“bình định – lấn chiếm”</b> vùng giải phóng.</li>
+  <li><span class="k">Ta:</span> Hội nghị Trung ương 21 (7-1973) <i>→</i>&nbsp;kiên quyết đánh trả, mở rộng vùng giải phóng.</li>
+  <li><span class="k">Thắng lợi:</span> <b>Đường 14 – Phước Long</b> (6-1-1975) <i>→</i>&nbsp;quân Sài Gòn suy yếu, Mỹ khó can thiệp trở lại.</li>
+</ul>
+<p class="lab">MIỀN BẮC</p>
+<ul>
+  <li>Khôi phục kinh tế; 1973 – 1974 đưa gần <b>20 vạn bộ đội</b> vào chiến trường, đầu 1975 thêm 57 000.</li>
+</ul>
+<p class="lab">TỔNG TIẾN CÔNG VÀ NỔI DẬY XUÂN 1975</p>
+<ul>
+  <li><span class="k">Kế hoạch của Bộ Chính trị:</span> giải phóng miền Nam trong <b>2 năm 1975 – 1976</b>; nếu thời cơ đến <i>→</i>&nbsp;giải phóng ngay <b>trong năm 1975</b>.</li>
+</ul>
+<table>
+  <tr><th style="width:23%">Chiến dịch</th><th style="width:16%">Thời gian</th><th>Diễn biến → kết quả</th></tr>
+  <tr><td><b>1. Tây Nguyên</b></td><td class="y">4-3 đến 24-3</td><td>Trận then chốt <b>Buôn Ma Thuột</b> <i>→</i>&nbsp;chuyển sang tổng tiến công chiến lược trên toàn miền Nam.</td></tr>
+  <tr><td><b>2. Huế – Đà Nẵng</b></td><td class="y">21-3 đến 29-3</td><td>Giải phóng Huế, Đà Nẵng <i>→</i>&nbsp;mở ra khả năng giải phóng miền Nam ngay trong năm 1975.</td></tr>
+  <tr><td><b>3. Hồ Chí Minh</b></td><td class="y">26-4 đến 30-4</td><td>Trưa <b>30-4-1975</b>: xe tăng húc cổng Dinh Độc Lập, Dương Văn Minh đầu hàng không điều kiện.</td></tr>
+</table>
+<ul>
+  <li><span class="k">Kết quả:</span> ngày 2-5-1975 (Châu Đốc), toàn bộ miền Nam cùng các đảo, quần đảo được giải phóng.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">III.</span>Nguyên nhân thắng lợi</h2>
+<ul>
+  <li><span class="k">Chủ quan</span> <span class="s">(quan trọng hơn)</span>:
+    <ul>
+      <li><b>Sự lãnh đạo đúng đắn của Đảng</b>, đứng đầu là Chủ tịch Hồ Chí Minh: <b>quyết định nhất</b>.</li>
+      <li>Truyền thống yêu nước, đoàn kết của nhân dân hai miền.</li>
+      <li>Hậu phương miền Bắc vững mạnh, đáp ứng kịp thời yêu cầu chiến đấu.</li>
+    </ul></li>
+  <li><span class="k">Khách quan:</span>
+    <ul>
+      <li>Ba nước Đông Dương đoàn kết, phối hợp chiến đấu.</li>
+      <li>Sự giúp đỡ của các nước XHCN (nhất là <b>Liên Xô, Trung Quốc</b>) và lực lượng hoà bình thế giới.</li>
+    </ul></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">IV.</span>Ý nghĩa lịch sử</h2>
+<ul>
+  <li><span class="k">Với Việt Nam:</span>
+    <ul>
+      <li>Kết thúc <b>21 năm</b> chống Mỹ, <b>30 năm</b> chiến tranh giải phóng (1945 – 1975).</li>
+      <li>Chấm dứt ách thống trị thực dân – đế quốc <i>→</i>&nbsp;hoàn thành cách mạng dân tộc dân chủ nhân dân, <b>thống nhất đất nước</b>.</li>
+      <li>Mở ra <b>kỉ nguyên mới</b>: độc lập, thống nhất, đi lên CNXH.</li>
+    </ul></li>
+  <li><span class="k">Với thế giới:</span>
+    <ul>
+      <li>Tác động mạnh đến nước Mỹ và thế giới.</li>
+      <li>Cổ vũ phong trào cách mạng thế giới, nhất là <b>giải phóng dân tộc</b>.</li>
+    </ul></li>
+</ul>
+</section>
+
+</body>
+</html>
